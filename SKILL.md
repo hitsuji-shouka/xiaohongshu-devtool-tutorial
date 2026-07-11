@@ -17,8 +17,15 @@ description: Use when creating Chinese Xiaohongshu tutorials for developer tools
 - `references/complete-knowledge-card.md`
 - `references/xiaohongshu-copywriting.md`
 - `references/visual-quality-gates.md`
+- `references/coal-sprite-direct-card.md`
 
-必须遵守：3:4 竖版、白底、黑色手绘线稿、少量红蓝橙强调、角色参与核心动作。
+必须遵守：3:4 竖版、白底、黑色手绘线稿、少量红蓝橙强调、原创小煤球参与核心动作。
+
+## 强制角色与成图方式
+
+生成前必须读取已安装的 `ian-xiaohei-illustrations/SKILL.md` 及其风格参考，再读取 `references/coal-sprite-direct-card.md`。只吸收手绘、留白和角色参与的方法；不复制任何现有角色、影视镜头或示例构图。
+
+默认主角是原创小煤球：黑色蓬松不规则圆体、短炭笔绒刺、两只偏白大圆眼睛和细短肢体。禁止火柴人、普通人类涂鸦、白脸线稿人、影视截图或直接复刻角色。
 
 ## 默认输出
 
@@ -39,10 +46,11 @@ description: Use when creating Chinese Xiaohongshu tutorials for developer tools
 
 1. 必须调用内置 `image_gen`，为每一页生成一张独立的 3:4 竖版完整知识卡；不能只描述“应该怎么画”。
 2. 默认生成 6-8 张完整知识卡，或使用用户明确要求的页数；信息密度为中到高，每页包含主结论、主图解和至少一个命令、流程、对比或避坑模块。
-3. 命令、快捷键和结论必须进入最终成品图的排版。若需要后期排版，输出的是已经排好字的最终成品图；overlay 文案建议不算完成。
+3. 命令、快捷键和结论必须由 `gpt-image-2` 直接渲染进最终成品图。每页提示词提供逐字精确文字；命令拼写错误、中文乱码、漏字或裁切时重生整页，默认不拆成底图加后期排版。
+   overlay 文案建议不算完成。
 4. 生成后直接展示配图，再给出标题、简洁正文和 5-10 个精准标签；角色必须参与操作。
 5. 将最终标题、备选标题、带 emoji 的正文简介、标签和生成信息写入与 PNG 同目录的 `xiaohongshu-copy.md`，不能只显示在聊天中。
-6. 不得只生成纯插画底图、分镜或提示词；不得只输出分镜或提示词。只有 `image_gen` 不可用时，才说明原因并把每页完整提示词作为降级交付。
+6. 不得只生成纯插画底图、分镜或提示词；不得只输出分镜或提示词。每页内容区域占约 60%–75%，用一个主操作场景和 3–5 个辅助教学模块形成中到高密度。只有 `image_gen` 不可用时，才说明原因并把每页完整提示词作为降级交付。
 
 ## 文件交付
 
@@ -90,9 +98,9 @@ description: Use when creating Chinese Xiaohongshu tutorials for developer tools
 3. 把工具抽象成一个可记忆的心智模型。
 4. 只选择新手真正需要的第一组命令。
 5. 区分“离开”“关闭”“删除”“停止”等容易混淆的动作。
-6. 把准确命令和快捷键列为后期排版文字。
+6. 把准确命令和快捷键逐字放入模型提示词，要求直接生成；出现一处错字或命令错误就重生该页。
 7. 在交付前检查最终成品图中是否实际包含场景、命令/流程、避坑或速查结论；缺少任一主模块时重新制作。
-8. 按 `references/visual-quality-gates.md` 检查空框、占位线、文字重叠和阅读顺序；任一失败都必须重新生成或重新排版。
+8. 按 `references/visual-quality-gates.md` 检查空框、占位线、文字重叠、命令错误、火柴人、小煤球缺席和阅读顺序；任一失败都必须重生整页。
 
 ## 必须读取的参考
 
